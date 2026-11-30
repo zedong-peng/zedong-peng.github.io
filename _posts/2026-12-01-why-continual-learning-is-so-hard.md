@@ -31,6 +31,10 @@ categories: better-ml
   .cl-fig .tbl { stroke: var(--muted); stroke-width: 2.5; fill: none; }
   .cl-fig .guide { stroke: var(--clay); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
   .cl-narrow svg { max-width: 470px; margin: 0 auto; }
+  .cl-fig .loss.thin { stroke-width: 1.5; }
+  .cl-fig .head-m { fill: var(--muted); }
+  .cl-fig .isle { fill: var(--cloud); stroke: none; }
+  .cl-fig .ring { stroke: var(--olive); stroke-width: 1.5; fill: none; }
 </style>
 
 A language model stops learning when its training ends. What it picks up in a conversation lives in the context window and goes when the window does; what it knows changes only with the next release. Continual learning, a model that keeps learning from its own experience after deployment, is the capability the people building these models now name most often as missing.
@@ -111,6 +115,51 @@ $$
 Forgetting vanishes at $$\psi = 0$$, where the tasks agree, and at $$\psi = 90^\circ$$, where B's update moves $$\theta$$ along a direction A does not read. It is worst at 45°, for tasks that are similar without being the same. Deep networks behave alike: [Ramasesh, Dyer and Raghu](https://arxiv.org/abs/2007.07400) and [Lee, Goldt and Saxe](https://arxiv.org/abs/2107.04384) find that tasks of intermediate similarity forget the most, and [Evron et al.](https://arxiv.org/abs/2205.09588) and [Goldfarb et al.](https://arxiv.org/abs/2401.12617) work out the linear case in general.
 
 The joint solution is also within reach. Alternate A, B, A, B, and $$\theta$$ zigzags toward $$\theta^*$$, its distance shrinking by $$\cos^2\psi$$ each round: the method of alternating projections, or Kaczmarz's. Ordinary offline training, which shuffles all the data together and passes over it many times, does this in small steps. Nearly aligned tasks need about $$1/\psi^2$$ rounds to reach $$\theta^*$$, but replay stops the forgetting long before that: under cyclic replay, Evron et al. bound the forgetting by a quantity that shrinks with the number of cycles, even where convergence to $$\theta^*$$ is arbitrarily slow. A stream shows each task once. In the video's words, forgetting happens because the old data can no longer be seen, not because it no longer fits. Gradient descent is greedy: it takes the shortest path for the loss in front of it.
+
+<figure class="cl-fig" role="img" aria-label="Left: the same two solution lines as before; starting from theta A, training alternately on B and A projects back and forth, a zigzag that converges to theta star. Right: forgetting divided by delta against the angle psi after 1, 2, 4 and 8 passes over B. Each curve is lower than the last, and its peak moves from 45 degrees toward smaller angles: 30, about 21 and about 14 degrees.">
+<div class="panels">
+<svg viewBox="0 0 345 290" xmlns="http://www.w3.org/2000/svg">
+<path class="a" d="M30.5 235.2 L340.7 180.5"/>
+<path class="b" d="M45.7 250.5 L210.3 15.4"/>
+<path class="step" d="M296.4 188.3 L157.3 91.0 L178.2 209.2 L108.7 160.5 L119.1 219.6 L84.3 195.2 L89.5 224.8 L72.2 212.6 L74.8 227.4"/>
+<circle class="pt" cx="157.3" cy="91.0" r="2.5"/>
+<circle class="pt" cx="178.2" cy="209.2" r="2.5"/>
+<circle class="pt" cx="108.7" cy="160.5" r="2.5"/>
+<circle class="pt" cx="119.1" cy="219.6" r="2.5"/>
+<circle class="pt" cx="84.3" cy="195.2" r="2.5"/>
+<circle class="pt" cx="89.5" cy="224.8" r="2.5"/>
+<circle class="pt" cx="72.2" cy="212.6" r="2.5"/>
+<circle class="pt" cx="74.8" cy="227.4" r="2.5"/>
+<circle class="pt" cx="60" cy="230" r="4"/>
+<circle class="pt" cx="296.4" cy="188.3" r="4"/>
+<text x="68" y="251">θ*</text>
+<text x="302" y="172">θ<tspan dy="4" font-size="11">A</tspan></text>
+<text class="t-a" x="340" y="213" text-anchor="end">solutions of A</text>
+<text class="t-b" x="218" y="30">solutions of B</text>
+<text class="small" x="246" y="122">A, B, A, B, …</text>
+</svg>
+<svg viewBox="340 0 345 290" xmlns="http://www.w3.org/2000/svg">
+<text class="small" x="400" y="40">forgetting ÷ δ</text>
+<text class="small" x="650" y="40" text-anchor="end">after n passes over B</text>
+<path class="axis" d="M400 230 H650"/>
+<path class="axis" d="M400 230 v5 M525 230 v5 M650 230 v5"/>
+<path class="loss" d="M400.0,230.0 L405.6,219.5 L411.1,209.1 L416.7,198.8 L422.2,188.7 L427.8,178.7 L433.3,169.0 L438.9,159.6 L444.4,150.5 L450.0,141.8 L455.6,133.6 L461.1,125.8 L466.7,118.5 L472.2,111.8 L477.8,105.6 L483.3,100.1 L488.9,95.2 L494.4,90.9 L500.0,87.3 L505.6,84.5 L511.1,82.3 L516.7,80.8 L522.2,80.1 L527.8,80.1 L533.3,80.8 L538.9,82.3 L544.4,84.5 L550.0,87.3 L555.6,90.9 L561.1,95.2 L566.7,100.1 L572.2,105.6 L577.8,111.8 L583.3,118.5 L588.9,125.8 L594.4,133.6 L600.0,141.8 L605.6,150.5 L611.1,159.6 L616.7,169.0 L622.2,178.7 L627.8,188.7 L633.3,198.8 L638.9,209.1 L644.4,219.5 L650.0,230.0"/>
+<path class="loss thin" d="M400.0,230.0 L405.6,219.5 L411.1,209.2 L416.7,199.2 L422.2,189.5 L427.8,180.2 L433.3,171.6 L438.9,163.7 L444.4,156.6 L450.0,150.3 L455.6,144.9 L461.1,140.4 L466.7,137.0 L472.2,134.5 L477.8,133.1 L483.3,132.6 L488.9,133.0 L494.4,134.4 L500.0,136.6 L505.6,139.6 L511.1,143.3 L516.7,147.6 L522.2,152.4 L527.8,157.7 L533.3,163.2 L538.9,169.0 L544.4,174.8 L550.0,180.7 L555.6,186.5 L561.1,192.1 L566.7,197.5 L572.2,202.6 L577.8,207.3 L583.3,211.6 L588.9,215.4 L594.4,218.7 L600.0,221.6 L605.6,224.0 L611.1,225.9 L616.7,227.4 L622.2,228.5 L627.8,229.2 L633.3,229.7 L638.9,229.9 L644.4,230.0 L650.0,230.0"/>
+<path class="loss thin" d="M400.0,230.0 L405.6,219.6 L411.1,209.4 L416.7,199.8 L422.2,191.0 L427.8,183.2 L433.3,176.6 L438.9,171.2 L444.4,167.3 L450.0,164.8 L455.6,163.6 L461.1,163.8 L466.7,165.2 L472.2,167.7 L477.8,171.1 L483.3,175.2 L488.9,179.8 L494.4,184.8 L500.0,190.0 L505.6,195.2 L511.1,200.1 L516.7,204.9 L522.2,209.2 L527.8,213.2 L533.3,216.6 L538.9,219.6 L544.4,222.1 L550.0,224.1 L555.6,225.7 L561.1,227.0 L566.7,228.0 L572.2,228.7 L577.8,229.2 L583.3,229.5 L588.9,229.7 L594.4,229.8 L600.0,229.9 L605.6,230.0 L611.1,230.0 L616.7,230.0 L622.2,230.0 L627.8,230.0 L633.3,230.0 L638.9,230.0 L644.4,230.0 L650.0,230.0"/>
+<path class="loss thin" d="M400.0,230.0 L405.6,219.6 L411.1,209.8 L416.7,201.1 L422.2,193.9 L427.8,188.6 L433.3,185.2 L438.9,183.8 L444.4,184.3 L450.0,186.3 L455.6,189.6 L461.1,193.8 L466.7,198.6 L472.2,203.5 L477.8,208.2 L483.3,212.7 L488.9,216.6 L494.4,219.9 L500.0,222.7 L505.6,224.8 L511.1,226.5 L516.7,227.7 L522.2,228.5 L527.8,229.1 L533.3,229.5 L538.9,229.7 L544.4,229.8 L550.0,229.9 L555.6,230.0 L561.1,230.0 L566.7,230.0 L572.2,230.0 L577.8,230.0 L583.3,230.0 L588.9,230.0 L594.4,230.0 L600.0,230.0 L605.6,230.0 L611.1,230.0 L616.7,230.0 L622.2,230.0 L627.8,230.0 L633.3,230.0 L638.9,230.0 L644.4,230.0 L650.0,230.0"/>
+<text class="t-loss" x="525.0" y="72.0" text-anchor="middle">1</text>
+<text class="t-loss" x="483.3" y="124.6" text-anchor="middle">2</text>
+<text class="t-loss" x="457.5" y="155.5" text-anchor="middle">4</text>
+<text class="t-loss" x="440.2" y="175.8" text-anchor="middle">8</text>
+<text class="small" x="400" y="252" text-anchor="middle">0°</text>
+<text class="small" x="525" y="252" text-anchor="middle">ψ = 45°</text>
+<text class="small" x="650" y="252" text-anchor="middle">90°</text>
+<text class="small" x="400" y="272">tasks agree</text>
+<text class="small" x="650" y="272" text-anchor="end">tasks orthogonal</text>
+</svg>
+</div>
+<figcaption>Shown A and B in turn, θ zigzags to θ*. Forgetting falls at every angle with each round, and the worst case moves toward tasks that nearly agree.</figcaption>
+</figure>
 
 ## The price of generalization
 
@@ -206,13 +255,61 @@ Even exact curvature only delays the problem. If each task fixes $$r$$ direction
 
 ## Lower bounds
 
-Those are limits of particular methods. Two results show that, in the worst case, every method pays. [Knoblauch, Husain and Diethe](https://arxiv.org/abs/2006.05188) prove that a continual learner that never forgets needs perfect memory of past tasks and in general solves an NP-hard problem. The video's picture of why: the parameters consistent with every task so far can form disconnected islands; when a new task rules out the island the learner is on, moving to one that still satisfies everything means solving the whole problem again, past tasks included. They note that this explains why methods that replay stored data beat methods that only regularize. [Chen, Papadimitriou and Peng](https://arxiv.org/abs/2204.10830) use communication complexity to prove that any continual learner in the PAC setting, even one free to choose its hypothesis class, needs memory that grows linearly with the number of tasks. Allowed a logarithmic number of passes over the tasks, they give a learner whose memory scales well. As with the zigzag, what makes the problem tractable is seeing the past again. Over a few tasks, then, forgetting is a matter of geometry; over many, it is a matter of capacity after all. Real task streams are not worst cases, and shared structure is what lets a learner pay less. The bounds say that a learner that pays less must be exploiting that structure.
+Those are limits of particular methods. Two results show that, in the worst case, every method pays. [Knoblauch, Husain and Diethe](https://arxiv.org/abs/2006.05188) prove that a continual learner that never forgets needs perfect memory of past tasks and in general solves an NP-hard problem. The video's picture of why: the parameters consistent with every task so far can form disconnected islands; when a new task rules out the island the learner is on, moving to one that still satisfies everything means solving the whole problem again, past tasks included.
+
+<figure class="cl-fig" role="img" aria-label="A schematic in two panels. Left, after two tasks: task 1's solutions are a wide horizontal ellipse, task 2's a ring; they overlap in two separate islands, shaded, and theta sits in the left one. Right, task 3 arrives: task 3's solutions are a circle containing only the right island. A dashed arrow from theta to the nearest point of task 3 lands inside the ring's hole, on neither island. A curved arrow from theta to the right island is labelled needs tasks 1 and 2 again.">
+<div class="panels">
+<svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg">
+<text class="title" x="160" y="24" text-anchor="middle">after two tasks</text>
+<defs><clipPath id="cl-isl-l"><ellipse cx="160" cy="170" rx="145" ry="30"/></clipPath></defs>
+<path class="isle" fill-rule="evenodd" clip-path="url(#cl-isl-l)" d="M60 170 a100 100 0 1 0 200 0 a100 100 0 1 0 -200 0 Z M92 170 a68 68 0 1 0 136 0 a68 68 0 1 0 -136 0 Z"/>
+<ellipse class="valley" cx="160" cy="170" rx="145" ry="30"/>
+<circle class="ring" cx="160" cy="170" r="100"/>
+<circle class="ring" cx="160" cy="170" r="68"/>
+<text class="t-a" x="10" y="132">task 1</text>
+<text class="t-b" x="236" y="88">task 2</text>
+<circle class="pt" cx="76" cy="170" r="4"/>
+<text x="76" y="192" text-anchor="middle">θ</text>
+</svg>
+<svg viewBox="320 0 320 300" xmlns="http://www.w3.org/2000/svg">
+<text class="title" x="480" y="24" text-anchor="middle">task 3 arrives</text>
+<defs><clipPath id="cl-isl-r"><ellipse cx="480" cy="170" rx="145" ry="30"/></clipPath></defs>
+<path class="isle" fill-rule="evenodd" clip-path="url(#cl-isl-r)" d="M380 170 a100 100 0 1 0 200 0 a100 100 0 1 0 -200 0 Z M412 170 a68 68 0 1 0 136 0 a68 68 0 1 0 -136 0 Z"/>
+<ellipse class="valley" cx="480" cy="170" rx="145" ry="30"/>
+<circle class="ring" cx="480" cy="170" r="100"/>
+<circle class="ring" cx="480" cy="170" r="68"/>
+<text class="t-a" x="330" y="132">task 1</text>
+<text class="t-b" x="556" y="88">task 2</text>
+<circle class="bowl" cx="570" cy="170" r="58"/>
+<text class="t-loss" x="630" y="236" text-anchor="end">task 3</text>
+<path class="step" d="M396 170 H501"/>
+<polygon class="head-m" points="510,170 500,165 500,175"/>
+<text class="small" x="472" y="160" text-anchor="middle">nearest point of 3</text>
+<path class="b" d="M400 158 Q480 -20 556 149"/>
+<polygon class="head-b" points="560,158 560.5,146.8 551.3,150.9"/>
+<text class="t-b" x="480" y="60" text-anchor="middle">needs tasks 1 and 2 again</text>
+<circle class="pt" cx="396" cy="170" r="4"/>
+<text x="396" y="192" text-anchor="middle">θ</text>
+</svg>
+</div>
+<figcaption>A schematic. The parameters that solve tasks 1 and 2 form two islands. Task 3 keeps only the far one, and the nearest solution of task 3 lies on neither.</figcaption>
+</figure>
+
+In the regression picture this cannot happen: flat solution sets meet in one connected piece, which is why the zigzag arrives. Knoblauch et al. note that the result explains why methods that replay stored data beat methods that only regularize. [Chen, Papadimitriou and Peng](https://arxiv.org/abs/2204.10830) use communication complexity to prove that any continual learner in the PAC setting, even one free to choose its hypothesis class, needs memory that grows linearly with the number of tasks. Allowed a logarithmic number of passes over the tasks, they give a learner whose memory scales well. As with the zigzag, what makes the problem tractable is seeing the past again. Over a few tasks, then, forgetting is a matter of geometry; over many, it is a matter of capacity after all. Real task streams are not worst cases, and shared structure is what lets a learner pay less. The bounds say that a learner that pays less must be exploiting that structure.
 
 ## Loss of plasticity
 
 A learner that never stops also wears out. [Dohare et al.](https://arxiv.org/abs/2306.13812) (Nature, 2024) trained one network on 2,000 binary ImageNet tasks in sequence. Accuracy on the new task fell from 89% on an early task to 77% on the 2,000th, about what a linear network gets. Three things change as training goes on: units die, ReLUs that no input switches on and that therefore get no gradient; the weights grow; and the representation collapses onto a few directions, its effective rank falling.
 
-Random initialization is a one-time endowment: diverse units, a spread-out spectrum, gradients that flow. Ordinary training spends it and never replenishes it. Dohare et al.'s continual backpropagation reinitializes a small fraction of the least-used units as it goes and keeps the network learning; L2 regularization combined with small random perturbations of the weights also helps, as does [regularizing toward the initial weights](https://arxiv.org/abs/2308.11958).
+In the kernel's terms this is the opposite failure. Forgetting is $$\Theta(x_\text{old}, x_\text{new})$$ being too large; loss of plasticity is $$\Theta$$ wasting away. A dead unit adds nothing to any entry of the kernel, so the same step moves every output less, and a collapsed representation leaves few directions in which outputs can move at all. The three symptoms are not the whole cause: [Lyle et al.](https://arxiv.org/abs/2303.01486) find plasticity lost in networks with no saturated units and tie it to changes in the curvature of the loss.
+
+Random initialization is a one-time endowment: diverse units, a spread-out spectrum, gradients that flow. Ordinary training spends it and never replenishes it. The effect does not need 2,000 tasks. [Ash and Adams](https://arxiv.org/abs/1910.08475) train a network on half of a dataset and then on all of it; it reaches the same training loss as a network trained on all of it from scratch, and generalizes worse. Their fix, shrinking the weights toward zero and adding noise before the new data, is the shrink and perturb of the table below, and Dohare et al. find that it eases loss of plasticity too. Their own continual backpropagation reinitializes a small fraction of the least-used units as it goes and keeps the network learning, and [regularizing toward the initial weights](https://arxiv.org/abs/2308.11958) also works.
+
+## Measuring forgetting
+
+Forgetting is usually measured as the drop in accuracy on an old task after training on a new one. That number overstates what is lost. [Davari et al.](https://arxiv.org/abs/2203.13381) freeze the network after the new task and refit only a linear classifier on its features; measured that way, networks trained with no protection at all often forget little. In language models, much of the drop is lost task alignment rather than lost knowledge ([Zheng et al.](https://arxiv.org/abs/2501.13453)), and [Palit et al.](https://arxiv.org/abs/2610.08718) locate it. Fine-tuning on new facts shifts every old representation along one shared direction, hiding the old facts without scrambling them, and removing that single direction from each weight update brings them back in a pretrained model. What is lost for good is a slower erosion of individual facts. An update that knocks the readout out of line is a cheaper problem than one that destroys what is stored.
+
+The benchmarks have a second problem. The same sequence of tasks gives opposite verdicts depending on whether the model is told at test time which task an input belongs to. [With the task given](https://arxiv.org/abs/1904.07734), penalties such as EWC do well; when the model must infer it, they fail and only replay holds up. [GDumb](https://doi.org/10.1007/978-3-030-58536-5_31), which keeps a class-balanced sample of the stream and trains a fresh network on it when asked, beat most of the methods built for those benchmarks. Read through the lower bounds, that is no surprise: the benchmarks rank methods by how much of the past they keep.
 
 ## Four knobs
 
@@ -234,6 +331,36 @@ W \leftarrow W + \beta\, (v - W k)\, k^\top = W (I - \beta k k^\top) + \beta\, v
 $$
 
 The first term erases along $$k$$ and the second writes. With $$\beta = 1$$ and a unit-length key, it is the projection from the regression picture, applied to the memory instead of the weights, and the angle between keys decides how much it disturbs other memories, as $$\psi$$ did. [DeltaNet](https://arxiv.org/abs/2406.06484) made the rule fast to train at scale; [Gated DeltaNet](https://arxiv.org/abs/2412.06464) multiplies the memory by a learned decay before each write, freeing room by forgetting on purpose; [Titans](https://arxiv.org/abs/2501.00663) updates a memory network by a gradient step on its own prediction error, which it calls surprise. The slow outer network chooses the keys, and pretraining teaches it to choose keys that keep memories apart. Inside a context window, these models learn continually, with a write rule that pretraining tuned. Softmax attention, which frontier models mostly use, takes the other route: it appends every token and erases nothing, a lookup table with a learned similarity, paid for in memory that grows with the session.
+
+With random keys the two rules can be compared exactly. Reading an item back from an additive memory returns its value plus a little of every other value, and the mixture grows with each write: after $$N$$ writes the cosine between what comes back and what was stored is $$1/\sqrt{1 + (N-1)/d}$$, for old and new items alike. The delta rule's erase removes, on average, a fraction $$1/d$$ of every other item at each write, so an item written $$s$$ writes ago comes back with cosine $$(1 - 1/d)^s \approx e^{-s/d}$$. Neither holds more than about $$d$$ items. One spends the shortfall on everything and the other on the oldest. Random keys are the untrained case; a trained network does not draw its keys at random, and the choice of keys is where it can do better.
+
+<figure class="cl-fig cl-narrow" role="img" aria-label="How well an item reads back from a d by d memory, as a cosine from 0 to 1, against the number of writes since it was stored, from 0 to 4d. Appending keeps every item at 1. The delta rule falls as e to the minus s over d, about 0.37 after d writes. Additive writing gives a flat line for every item whose level depends on the total number of writes: 0.71 after d writes, 0.45 after 4d, 0.24 after 16d.">
+<div class="panels">
+<svg viewBox="0 0 470 275" xmlns="http://www.w3.org/2000/svg">
+<text class="small" x="60" y="30">how well an item reads back (cosine)</text>
+<path class="axis" d="M60 50 V230 H420"/>
+<path class="axis" d="M56 50 H60 M56 140 H60 M150 230 v5 M240 230 v5 M330 230 v5 M420 230 v5"/>
+<text class="small" x="52" y="54" text-anchor="end">1</text>
+<text class="small" x="52" y="144" text-anchor="end">0.5</text>
+<text class="small" x="52" y="234" text-anchor="end">0</text>
+<text class="small" x="60" y="250" text-anchor="middle">0</text>
+<text class="small" x="150" y="250" text-anchor="middle">d</text>
+<text class="small" x="240" y="250" text-anchor="middle">2d</text>
+<text class="small" x="330" y="250" text-anchor="middle">3d</text>
+<text class="small" x="420" y="250" text-anchor="middle">4d</text>
+<text class="small" x="240" y="270" text-anchor="middle">writes since the item was stored</text>
+<path class="tbl" d="M60 50 H420"/>
+<text class="small" x="418" y="44" text-anchor="end">append: keeps every item, and grows</text>
+<path class="a" d="M60 102.2 H150 M60 149.4 H420 M60 186.3 H420"/>
+<text class="t-a" x="158" y="106.2">add: after d writes in all</text>
+<text class="t-a" x="418" y="142.4" text-anchor="end">after 4d</text>
+<text class="t-a" x="418" y="179.3" text-anchor="end">after 16d</text>
+<path class="b" d="M60.0,50.0 L64.5,58.8 L69.0,67.1 L73.5,75.1 L78.0,82.6 L82.5,89.8 L87.0,96.7 L91.5,103.2 L96.0,109.3 L100.5,115.2 L105.0,120.8 L109.5,126.1 L114.0,131.2 L118.5,136.0 L123.0,140.6 L127.5,145.0 L132.0,149.1 L136.5,153.1 L141.0,156.8 L145.5,160.4 L150.0,163.8 L154.5,167.0 L159.0,170.1 L163.5,173.0 L168.0,175.8 L172.5,178.4 L177.0,180.9 L181.5,183.3 L186.0,185.6 L190.5,187.8 L195.0,189.8 L199.5,191.8 L204.0,193.7 L208.5,195.4 L213.0,197.1 L217.5,198.7 L222.0,200.2 L226.5,201.7 L231.0,203.1 L235.5,204.4 L240.0,205.6 L244.5,206.8 L249.0,208.0 L253.5,209.0 L258.0,210.1 L262.5,211.0 L267.0,212.0 L271.5,212.8 L276.0,213.7 L280.5,214.5 L285.0,215.2 L289.5,215.9 L294.0,216.6 L298.5,217.3 L303.0,217.9 L307.5,218.5 L312.0,219.1 L316.5,219.6 L321.0,220.1 L325.5,220.6 L330.0,221.0 L334.5,221.5 L339.0,221.9 L343.5,222.3 L348.0,222.7 L352.5,223.0 L357.0,223.4 L361.5,223.7 L366.0,224.0 L370.5,224.3 L375.0,224.6 L379.5,224.8 L384.0,225.1 L388.5,225.3 L393.0,225.5 L397.5,225.8 L402.0,226.0 L406.5,226.2 L411.0,226.4 L415.5,226.5 L420.0,226.7"/>
+<text class="t-b" x="300" y="214">delta rule</text>
+</svg>
+</div>
+<figcaption>What a d-by-d memory returns for an item, s writes later, with random keys. Adding blurs every item alike and more with each write; the delta rule keeps about the last d; appending keeps all of them and grows. A simulation with d = 64 matches the formulas.</figcaption>
+</figure>
 
 ## Language models today
 
