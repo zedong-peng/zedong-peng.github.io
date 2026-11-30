@@ -13,17 +13,7 @@ I assumed it would be like October, when OpenAI [dumped hundreds of AI-written p
 
 ## Who is Alpöge
 
-[Levent Alpöge](https://en.wikipedia.org/wiki/Levent_Alp%C3%B6ge) is a number theorist: Harvard undergrad, Princeton PhD under Manjul Bhargava, at Anthropic since 2024. He had big results before this one. With Bhargava, Wei Ho and Ari Shnidman he settled Hilbert's tenth problem over the ring of integers of every number field. This summer, working with Claude, he announced a counterexample to the Jacobian conjecture and a complex structure on the six-sphere, which answers Hopf's problem. On the same day as the Riemann proof, he and Tristan Buckmaster also claimed that the unforced three-dimensional Navier-Stokes equations blow up in finite time, another Millennium Prize Problem, which has [not been verified yet](https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/).
-
-{% include figure.liquid path="assets/img/blog/aa-millennium-2026-11-20.jpg" alt="Artificial Analysis's AA-Millennium chart: humans, OpenAI and Anthropic have each solved one Millennium Prize Problem, and every other lab has solved none" %}
-
-_A [hypothetical leaderboard](https://x.com/ArtificialAnlys/status/2123865423364161861) that Artificial Analysis posted on November 20. The Clay Institute has so far recognized only one of the seven problems as solved, the Poincaré conjecture._
-
-## The proof
-
-He released a [four-page remark](https://alpo.ge/remark.pdf) and 17 million lines of Lean, a language in which a machine checks every step of a proof. The Lean FRO and the Mathlib community [checked it](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) and said it is correct. A [shorter Lean version](https://github.com/lsernau/grh-lean) of 76,000 lines followed five days later. A proof that people can read does not exist yet.
-
-<figure class="rw-fig" role="img" aria-label="Timeline of the week. November 20: the remark, the Lean proof and the Navier-Stokes claim. November 21: the Lean FRO and Mathlib confirm the proof. November 24: Terence Tao opens a Polymath project. November 25: the 76,000-line version. November 27: the Numberphile interview.">
+<figure class="rw-fig" role="img" aria-label="Timeline of Levent Alpöge's work. 2020: Princeton PhD under Manjul Bhargava, after Harvard. 2024: Joins Anthropic. 2025: Hilbert's tenth problem over rings of integers. Jul to Aug 2026: Jacobian conjecture, Hopf's problem and three other results. Nov 20: Riemann hypothesis, checked in Lean. Nov 20: Navier-Stokes blow-up claimed, not yet verified.">
 <style>
 .rw-fig svg { width: 100%; height: auto; display: block; color: var(--fg); font-family: var(--sans); font-size: 13px; }
 .rw-fig text { fill: currentColor; }
@@ -38,6 +28,30 @@ He released a [four-page remark](https://alpo.ge/remark.pdf) and 17 million line
 .rw-fig .end { text-anchor: end; }
 .rw-fig .mid { text-anchor: middle; }
 </style>
+<svg viewBox="0 0 720 194" xmlns="http://www.w3.org/2000/svg">
+<image href="{{ '/assets/img/blog/levent-alpoge-2024-mfo.jpg' | relative_url }}" x="606" y="10" width="96" height="120" preserveAspectRatio="xMidYMid slice" clip-path="inset(0 round 6px)"/>
+<line class="axis" x1="150" y1="22" x2="150" y2="152"/>
+<text class="muted end" x="134" y="26">2020</text><circle class="gpt dot" cx="150" cy="22" r="6"/><text x="170" y="26">Princeton PhD under Manjul Bhargava, after Harvard</text>
+<text class="muted end" x="134" y="52">2024</text><circle class="gpt dot" cx="150" cy="48" r="6"/><text x="170" y="52">Joins Anthropic</text>
+<text class="muted end" x="134" y="78">2025</text><circle class="gpt dot" cx="150" cy="74" r="6"/><text x="170" y="78">Hilbert's tenth problem over rings of integers</text>
+<text class="muted end" x="134" y="104">Jul to Aug 2026</text><circle class="opus dot" cx="150" cy="100" r="6"/><text x="170" y="104">Jacobian conjecture, Hopf's problem and three other results</text>
+<text class="muted end" x="134" y="130">Nov 20</text><circle class="opus dot" cx="150" cy="126" r="6"/><text x="170" y="130">Riemann hypothesis, checked in Lean</text>
+<text class="muted end" x="134" y="156">Nov 20</text><circle class="opus dot" cx="150" cy="152" r="6"/><text x="170" y="156">Navier-Stokes blow-up claimed, not yet verified</text>
+<circle class="gpt" cx="150" cy="180" r="5"/><text class="muted" x="162" y="184">before working with AI</text><circle class="opus" cx="340" cy="180" r="5"/><text class="muted" x="352" y="184">with Claude</text>
+</svg>
+</figure>
+
+_Dates from [Wikipedia](https://en.wikipedia.org/wiki/Levent_Alp%C3%B6ge). The Navier-Stokes claim is [Tao's post](https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/) of the same day. Photo: Marlene Ruf, [Oberwolfach Photo Collection](https://opc.mfo.de/detail?photo_id=26361), CC BY-SA 2.0 de._
+
+{% include figure.liquid path="assets/img/blog/aa-millennium-2026-11-20.jpg" alt="Artificial Analysis's AA-Millennium chart: humans, OpenAI and Anthropic have each solved one Millennium Prize Problem, and every other lab has solved none" %}
+
+_A [hypothetical leaderboard](https://x.com/ArtificialAnlys/status/2123865423364161861) that Artificial Analysis posted on November 20. The Clay Institute has so far recognized only one of the seven problems as solved, the Poincaré conjecture._
+
+## The proof
+
+He released a [four-page remark](https://alpo.ge/remark.pdf) and 17 million lines of Lean, a language in which a machine checks every step of a proof. The Lean FRO and the Mathlib community [checked it](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) and said it is correct. A [shorter Lean version](https://github.com/lsernau/grh-lean) of 76,000 lines followed five days later. A proof that people can read does not exist yet.
+
+<figure class="rw-fig" role="img" aria-label="Timeline of the week. November 20: the remark, the Lean proof and the Navier-Stokes claim. November 21: the Lean FRO and Mathlib confirm the proof. November 24: Terence Tao opens a Polymath project. November 25: the 76,000-line version. November 27: the Numberphile interview.">
 <svg viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg">
 <line class="axis" x1="40" y1="78" x2="680" y2="78"/>
 <g class="muted mid">
