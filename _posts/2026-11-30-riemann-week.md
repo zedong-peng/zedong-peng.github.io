@@ -29,7 +29,7 @@ I assumed it would be like October, when OpenAI [dumped hundreds of AI-written p
 .rw-fig .mid { text-anchor: middle; }
 </style>
 <svg viewBox="0 0 720 194" xmlns="http://www.w3.org/2000/svg">
-<image href="{{ '/assets/img/blog/levent-alpoge-2024-mfo.jpg' | relative_url }}" x="606" y="10" width="96" height="120" preserveAspectRatio="xMidYMid slice" clip-path="inset(0 round 6px)"/>
+<image href="{{ '/assets/img/blog/levent-alpoge-pointing-at-claude.jpg' | relative_url }}" x="566" y="8" width="140" height="140" preserveAspectRatio="xMidYMid slice" clip-path="inset(0 round 6px)"/>
 <line class="axis" x1="150" y1="22" x2="150" y2="152"/>
 <text class="muted end" x="134" y="26">2020</text><circle class="gpt dot" cx="150" cy="22" r="6"/><text x="170" y="26">Princeton PhD under Manjul Bhargava, after Harvard</text>
 <text class="muted end" x="134" y="52">2024</text><circle class="gpt dot" cx="150" cy="48" r="6"/><text x="170" y="52">Joins Anthropic</text>
@@ -41,7 +41,7 @@ I assumed it would be like October, when OpenAI [dumped hundreds of AI-written p
 </svg>
 </figure>
 
-_Dates from [Wikipedia](https://en.wikipedia.org/wiki/Levent_Alp%C3%B6ge). The Navier-Stokes claim is [Tao's post](https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/) of the same day. Photo: Marlene Ruf, [Oberwolfach Photo Collection](https://opc.mfo.de/detail?photo_id=26361), CC BY-SA 2.0 de._
+_Dates from [Wikipedia](https://en.wikipedia.org/wiki/Levent_Alp%C3%B6ge). The Navier-Stokes claim is [Tao's post](https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/) of the same day. The photo is a frame from a video about him that I saw on Bilibili. Its maker put the Claude logo over the portrait on the wall, and I could not find the original._
 
 {% include figure.liquid path="assets/img/blog/aa-millennium-2026-11-20.jpg" alt="Artificial Analysis's AA-Millennium chart: humans, OpenAI and Anthropic have each solved one Millennium Prize Problem, and every other lab has solved none" %}
 
