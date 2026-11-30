@@ -21,17 +21,28 @@ layout: default
     </p>
     <h1>{{ page.title }}</h1>
   </header>
-  <div class="col prose">
-    {% if page.series %}
-      {% include series_box.liquid %}
+  {% comment %} A post with three or more h2 sections gets a contents list, as an anthropic.com article does; toc: false leaves it out. {% endcomment %}
+  {% assign h2_count = content | split: '<h2' | size | minus: 1 %}
+  <div class="post-body">
+    {% if page.toc != false and h2_count >= 3 %}
+      {% if page_language contains 'zh' %}{% assign toc_label = '目录' %}{% else %}{% assign toc_label = 'Contents' %}{% endif %}
+      <nav class="toc col" aria-label="{{ toc_label }}">
+        <details>
+          <summary><span class="toc-n"></span><span class="toc-now">{{ toc_label }}</span></summary>
+          {% toc %}
+        </details>
+      </nav>
+      <script defer src="{{ '/assets/js/toc.js' | relative_url | bust_file_cache }}"></script>
     {% endif %}
-    {% if page.toc and page.toc.beginning %}
-      <nav id="table-of-contents">{% toc %}</nav>
-    {% endif %}
-    {% if page.agent_prompt %}
-      {% include agent_prompt.liquid %}
-    {% endif %}
-    {{ content }}
+    <div class="col prose">
+      {% if page.series %}
+        {% include series_box.liquid %}
+      {% endif %}
+      {% if page.agent_prompt %}
+        {% include agent_prompt.liquid %}
+      {% endif %}
+      {{ content }}
+    </div>
   </div>
   {% if site.giscus and page.giscus_comments %}
     <div class="col">{% include giscus.liquid %}</div>

@@ -5,8 +5,6 @@ date: 2023-07-09 10:56:26 +0800
 lang: zh-CN
 description: "留学申请路上的记录"
 categories: life
-toc:
-  beginning: true
 ---
 
 ## 选校

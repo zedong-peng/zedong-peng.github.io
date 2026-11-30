@@ -92,6 +92,13 @@ defaults:
       type: "posts"
     values:
       giscus_comments: true
+      toc: true # the layout shows the list only from three h2 sections
+
+# jekyll-toc: the contents list of a post lists its h2 sections, numbered
+toc:
+  min_level: 2
+  max_level: 2
+  ordered_list: true
 
 jekyll-minifier:
   compress_javascript: false # terser minifies the JavaScript

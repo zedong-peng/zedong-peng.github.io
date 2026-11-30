@@ -5,8 +5,6 @@ date: 2026-04-14 20:50:00 +0800
 lang: en
 description: "A personal note on building a large-scale HLS dataset, pushing DiffHLS forward, and why I remain skeptical about HLS as a long-term research direction in 2026."
 categories: better-ml
-toc:
-  beginning: true
 ---
 
 On April 14, 2026, I finally decided to write down the real story behind **ForgeHLS** and **DiffHLS**. From the outside, they look like a dataset paper and an algorithm paper. From the inside, they were the result of more than a year of friction, stubbornness, infrastructure work, and repeated doubts about whether HLS was even a direction worth staying in.

@@ -5,8 +5,6 @@ date: 2026-03-01 12:01:00 +0800
 lang: en
 description: "Poor GPU performance for linear attention is an intuition, not a conclusion. We ran experiments, then had half of our interpretation overturned. This post records that process."
 categories: faster-ml
-toc:
-  beginning: true
 ---
 
 "Linear attention performs poorly on GPUs" is a common claim, but it is an intuition rather than a conclusion. We decided to turn it into a falsifiable question and ran a set of experiments. A senior colleague then overturned half of our interpretation. This post records that process.

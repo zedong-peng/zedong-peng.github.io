@@ -5,8 +5,6 @@ date: 2025-03-30 12:00:00 +0800
 lang: en
 description: "I tried writing conversation facts into model weights via LoRA fine-tuning. The accuracy was dismal and temporal questions were completely unanswerable."
 categories: better-ml
-toc:
-  beginning: true
 ---
 
 Every mainstream memory system — ChatGPT Memory, Claude Code's MEMORY.md, mem0, A-Mem — works the same way: extract key facts, store them externally, retrieve and inject into context at inference time. None of them touch the model weights.

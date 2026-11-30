@@ -86,10 +86,30 @@ p { margin: 0 0 20px; }
 .highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .se { color: var(--olive); }
 .highlight .k, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .nt { color: var(--accent); }
 .highlight .m, .highlight .mi, .highlight .mf, .highlight .nb { color: var(--sky); }
-#table-of-contents { font-family: var(--sans); font-size: var(--size-small); line-height: 1.7; color: var(--muted); margin: 0 0 40px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
-#table-of-contents ul { list-style: none; padding-left: 0; margin: 0; }
-#table-of-contents ul ul { padding-left: 1.2em; }
-#table-of-contents a { text-decoration: none; }
+/* Contents, as an anthropic.com article lists its sections: a sticky bar naming the current section below 1440px, a rail in the left gutter from there. */
+.post-body { position: relative; }
+.prose h2 { scroll-margin-top: 72px; }
+.toc { position: sticky; top: 0; z-index: 5; margin-bottom: 40px; font-family: var(--sans); font-size: var(--size-small); line-height: 1.54; letter-spacing: 0.01em; }
+.toc details { background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
+.toc summary { cursor: pointer; padding: 12px 0; list-style: none; display: flex; align-items: center; }
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary::after { content: ""; margin: 0 4px 3px auto; width: 6px; height: 6px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); }
+.toc details[open] > summary::after { margin-bottom: 0; transform: rotate(-135deg); }
+.toc-n, .toc li a::before { font-family: var(--mono); color: var(--muted); }
+.toc-n:not(:empty) { margin-right: 16px; }
+.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain; }
+.toc li { border-top: 1px solid var(--line); counter-increment: toc; }
+.toc li a { display: flex; gap: 16px; padding: 12px 0; text-decoration: none; color: var(--fg); }
+.toc li a::before { content: counter(toc, decimal-leading-zero); flex-shrink: 0; }
+.toc li a[aria-current]::before { color: var(--fg); }
+@media (hover: hover) { .toc ol:hover a:not(:hover) { color: var(--muted); } }
+@media (min-width: 1440px) {
+  /* 80px from the edge and 200px wide as there, narrowed so that it never reaches a 940px-wide figure. */
+  .toc { position: absolute; top: 0; bottom: 0; left: 80px; width: min(200px, calc(50vw - 566px)); max-width: none; margin: 0; padding: 0; }
+  .toc details { position: sticky; top: 32px; border: 0; box-shadow: none; clip-path: none; }
+  .toc details[open] > summary { display: none; }
+  .prose h2 { scroll-margin-top: 32px; }
+}
 /* A few layout classes that older posts use. */
 .row { display: flex; flex-wrap: wrap; gap: 16px; }
 .row > [class^="col"] { flex: 1 1 240px; min-width: 0; }
@@ -171,4 +191,4 @@ figure { margin: 48px 0 0; }
   .list li { grid-template-columns: 1fr; }
   .list .m { grid-row: auto; grid-column: 1; }
 }
-@media print { .zp-top, .zp-foot, .comments { display: none; } }
+@media print { .zp-top, .zp-foot, .comments, .toc { display: none; } }
