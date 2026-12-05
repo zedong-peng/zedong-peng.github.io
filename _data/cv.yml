@@ -81,7 +81,7 @@ sections:
       - title: Humanoid Sports Bench
         dates: "2026"
         highlights:
-          - "Can today's humanoid robots pass the NFL Combine, the US Army Fitness Test and the NBA Draft Combine?"
+          - "Can today's humanoid robots pass the NFL Combine, US Army Fitness Test and NBA Draft Combine?"
         links:
           - label: code
             url: https://github.com/zedong-peng/humanoid-sports-bench
