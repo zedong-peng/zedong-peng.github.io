@@ -4,7 +4,7 @@
 name: Zedong Peng
 alternate_name: 彭则栋
 affiliation: Shanghai Jiao Tong University
-updated: 2026-11-14
+updated: 2026-12-05
 email: zedongpeng1@gmail.com
 website: https://zedongpeng.com
 # Profiles: in the page's schema.org data only (sameAs), not shown.
@@ -82,7 +82,7 @@ sections:
             url: https://github.com/zedong-peng/qwen38-4090-decode
       - title: llama.cpp FPGA backend
         dates: In progress
-        summary: A llama.cpp backend that runs LLM inference on an AMD Alveo U280 FPGA card.
+        summary: A llama.cpp backend that compiles a GGUF model's graph into a circuit for an AMD Alveo U280 and runs the whole model on the card. Twelve models from four families run as downloaded; GPT-2 Medium decodes at 356 tokens per second, against 231 for the fastest published FPGA design.
       - title: Locomotion control on Xiaomi CyberDog
         place: Shanghai, China
         dates: Nov 2023 – Nov 2024
