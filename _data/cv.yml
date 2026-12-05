@@ -71,7 +71,8 @@ sections:
     entries:
       - title: Qwen3.8-27B on one RTX 4090
         dates: "2026"
-        summary: Open-source inference engine built from scratch, 322 vs. 200 tok/s for vLLM.
+        highlights:
+          - "Open-source inference engine built from scratch, 322 vs. 200 tok/s for vLLM."
         links:
           - label: blog
             url: /blog/2026/qwen38-4090-decode/
@@ -79,7 +80,8 @@ sections:
             url: https://github.com/zedong-peng/qwen38-4090-decode
       - title: llama.cpp FPGA backend
         dates: In progress
-        summary: Led a llama.cpp backend for FPGAs, 1/3 of a 4090's speed at under 2/3 of its energy per token.
+        highlights:
+          - "Led a llama.cpp backend for FPGAs, 1/3 of a 4090's speed at under 2/3 of its energy per token."
       - title: Locomotion control on Xiaomi CyberDog
         dates: "2024"
         summary: With [Prof. Weiming Zhao](https://zwm0426.github.io) and Xiaomi.
