@@ -19,8 +19,18 @@
       {%- if entry.poster %} <a class="cv-link" href="{% if entry.poster contains '://' %}{{ entry.poster }}{% else %}{{ entry.poster | prepend: '/assets/pdf/' | prepend: base }}{% endif %}">[poster]</a>{% endif -%}
       {%- if entry.video %} <a class="cv-link" href="{{ entry.video }}">[video]</a>{% endif %}
     </h3>
+    {% comment %} More than 6 authors: list them up to and including the CV owner, then "et al." {% endcomment %}
+    {% assign show_n = entry.author_array.size %}
+    {% if entry.author_array.size > 6 %}
+      {% for author in entry.author_array %}
+        {% if site.scholar.last_name contains author.last and site.scholar.first_name contains author.first %}
+          {% assign show_n = forloop.index %}
+        {% endif %}
+      {% endfor %}
+      {% if show_n < 3 %}{% assign show_n = 3 %}{% endif %}
+    {% endif %}
     <p>
-      {% for author in entry.author_array -%}
+      {% for author in entry.author_array limit: show_n -%}
         {%- if site.scholar.last_name contains author.last and site.scholar.first_name contains author.first -%}
           <b>
             {{- author.first }}
@@ -32,6 +42,7 @@
         {%- endif -%}
         {%- unless forloop.last %}, {% endunless -%}
       {%- endfor %}
+      {%- if show_n < entry.author_array.size %}, et al.{% endif %}
     </p>
     <p>
       {{ entry.booktitle | default: entry.journal }}
