@@ -42,7 +42,7 @@ sections:
         dates: July 2024 – July 2026
         summary: Advised by [Prof. Qiang Xu](https://cure-lab.github.io/author/qiang-xu-徐强/) and [Prof. Jieru Zhao](https://zjru.github.io).
         highlights:
-          - "ForgeHLS: built a 400k-design hardware dataset and post-trained LLMs on it with a 24-GPU cluster, raising Llama 3's synthesis pass rate from 19% to 69%."
+          - "ForgeHLS: built 400k hardware designs and post-trained Llama 3 on 24 GPUs, pass rate from 19% to 69%."
       - title: Machine Learning Intern
         org: Intel
         place: Shanghai, China
