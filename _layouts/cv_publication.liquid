@@ -1,23 +1,26 @@
 ---
 ---
 {% comment %} One publication on the CV page (_layouts/cv.liquid), rendered by jekyll-scholar. {% endcomment %}
-{% comment %} Every resource is a bracketed label after the title, in a fixed order: [paper] [arxiv] [pdf] [code] [data]
-  [slides] [poster] [video]. The title itself is not a link. [paper] is the venue page (website); an arXiv-only entry
-  gets [arxiv] and no [paper]. Publication URLs are absolute so that they work in the PDF, which the deploy workflow
-  prints from this page. {% endcomment %}
+{% comment %} One link to the paper itself, on the title: its project page on this site if it has one, else arXiv, else the PDF on this site, else the
+  venue page. Brackets after the title are only for things that are not the paper: [code] and [data]. The tldr field
+  is the one line under each entry saying what the paper found. Publication URLs are absolute so that they work in the
+  PDF, which the deploy workflow prints from this page. {% endcomment %}
 {% assign base = site.url %}
 <div class="cv-entry">
   <div class="cv-main">
+    {% if entry.website contains site.url %}
+      {% assign paper_url = entry.website %}
+    {% elsif entry.arxiv %}
+      {% capture paper_url %}https://arxiv.org/abs/{{ entry.arxiv }}{% endcapture %}
+    {% elsif entry.pdf %}
+      {% capture paper_url %}{{ base }}/assets/pdf/{{ entry.pdf }}{% endcapture %}
+    {% else %}
+      {% assign paper_url = entry.website %}
+    {% endif %}
     <h3>
-      {{ entry.title }}
-      {%- if entry.website %} <a class="cv-link" href="{{ entry.website }}">[paper]</a>{% endif -%}
-      {%- if entry.arxiv %} <a class="cv-link" href="{{ entry.arxiv | prepend: 'https://arxiv.org/abs/' }}">[arxiv]</a>{% endif -%}
-      {%- if entry.pdf %} <a class="cv-link" href="{{ entry.pdf | prepend: '/assets/pdf/' | prepend: base }}">[pdf]</a>{% endif -%}
+      {% if paper_url and paper_url != '' %}<a href="{{ paper_url }}">{{ entry.title }}</a>{% else %}{{ entry.title }}{% endif %}
       {%- if entry.code %} <a class="cv-link" href="{{ entry.code }}">[code]</a>{% endif -%}
-      {%- if entry.data %} <a class="cv-link" href="{{ entry.data }}">[data]</a>{% endif -%}
-      {%- if entry.slides %} <a class="cv-link" href="{% if entry.slides contains '://' %}{{ entry.slides }}{% else %}{{ entry.slides | prepend: '/assets/pdf/' | prepend: base }}{% endif %}">[slides]</a>{% endif -%}
-      {%- if entry.poster %} <a class="cv-link" href="{% if entry.poster contains '://' %}{{ entry.poster }}{% else %}{{ entry.poster | prepend: '/assets/pdf/' | prepend: base }}{% endif %}">[poster]</a>{% endif -%}
-      {%- if entry.video %} <a class="cv-link" href="{{ entry.video }}">[video]</a>{% endif %}
+      {%- if entry.data %} <a class="cv-link" href="{{ entry.data }}">[data]</a>{% endif %}
     </h3>
     {% comment %} More than 6 authors: list them up to and including the CV owner, then "et al." {% endcomment %}
     {% assign show_n = entry.author_array.size %}
@@ -47,6 +50,9 @@
     <p>
       {{ entry.booktitle | default: entry.journal }}
     </p>
+    {% if entry.tldr %}
+      <p class="cv-tldr">{{ entry.tldr }}</p>
+    {% endif %}
   </div>
   <div class="cv-side">
     <span>{{ entry.year }}</span>
