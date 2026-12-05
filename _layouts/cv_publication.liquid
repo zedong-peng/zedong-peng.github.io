@@ -2,8 +2,7 @@
 ---
 {% comment %} One publication on the CV page (_layouts/cv.liquid), rendered by jekyll-scholar. {% endcomment %}
 {% comment %} One link to the paper itself, on the title: its project page on this site if it has one, else arXiv, else the PDF on this site, else the
-  venue page. Brackets after the title are only for things that are not the paper: [code], [data] and [poster]. The tldr field
-  is the one line under each entry saying what the paper found. Publication URLs are absolute so that they work in the
+  venue page. Brackets after the title are only for things that are not the paper: [code], [data] and [poster]. Publication URLs are absolute so that they work in the
   PDF, which the deploy workflow prints from this page. {% endcomment %}
 {% assign base = site.url %}
 <div class="cv-entry">
@@ -51,9 +50,7 @@
     <p>
       {{ entry.booktitle | default: entry.journal }}
     </p>
-    {% if entry.tldr %}
-      <p class="cv-tldr">{{ entry.tldr }}</p>
-    {% endif %}
+
   </div>
   <div class="cv-side">
     <span>{{ entry.year }}</span>
