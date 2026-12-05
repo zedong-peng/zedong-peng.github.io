@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -46,10 +46,23 @@ jobs:
         with:
           ruby-version: "3.3"
           bundler-cache: true
+      # The responsive WebP copies (jekyll-imagemagick) take most of the build. Keep them between runs, keyed on the
+      # source images; on an exact hit they are touched so the plugin sees them as newer than the fresh checkout and
+      # skips ImageMagick entirely. Any image change misses the key and regenerates them all.
+      - name: Restore WebP images
+        id: webp
+        uses: actions/cache@v4
+        with:
+          path: _site/assets/img
+          key: webp-${{ hashFiles('assets/img/**', '_config.yml') }}
+      - name: Mark cached WebP images as up to date
+        if: steps.webp.outputs.cache-hit == 'true'
+        run: find _site/assets/img -name '*.webp' -exec touch {} +
+      - name: Install ImageMagick
+        if: steps.webp.outputs.cache-hit != 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends imagemagick
       - name: Build
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends imagemagick
-          JEKYLL_ENV=production bundle exec jekyll build
+        run: JEKYLL_ENV=production bundle exec jekyll build
       - name: Print CV to PDF
         run: |
           python3 -m http.server 4000 --directory _site >/dev/null 2>&1 &
@@ -63,6 +76,16 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # Pages sometimes answers "Deployment failed, try again later" for a good artifact; one retry after a pause
+      # has been enough.
       - name: Deploy
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before retrying the deploy
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - name: Deploy (retry)
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
