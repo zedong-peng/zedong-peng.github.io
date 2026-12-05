@@ -78,6 +78,13 @@ sections:
             url: /blog/2026/qwen38-4090-decode/
           - label: code
             url: https://github.com/zedong-peng/qwen38-4090-decode
+      - title: Humanoid Sports Bench
+        dates: "2026"
+        highlights:
+          - "Can today's humanoid robots pass the NFL Combine, the US Army Fitness Test and the NBA Draft Combine?"
+        links:
+          - label: code
+            url: https://github.com/zedong-peng/humanoid-sports-bench
       - title: llama.cpp FPGA backend
         dates: In progress
         highlights:
