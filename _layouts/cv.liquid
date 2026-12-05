@@ -95,6 +95,14 @@ layout: default
     color: var(--global-theme-color);
     text-decoration: none;
   }
+  .cv-main a,
+  .cv-main a:visited {
+    color: var(--global-theme-color);
+    text-decoration: none;
+  }
+  .cv-main a:hover {
+    text-decoration: underline;
+  }
   .cv a.cv-link:hover {
     color: var(--global-theme-color);
     text-decoration: underline;
@@ -167,6 +175,11 @@ layout: default
     }
     .cv a {
       text-decoration: none !important;
+    }
+    .cv-main a {
+      color: var(--global-theme-color) !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
     .cv-head,
     .cv-entry {

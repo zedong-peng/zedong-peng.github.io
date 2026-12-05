@@ -42,7 +42,7 @@ sections:
         dates: July 2024 – July 2026
         summary: Advised by [Prof. Qiang Xu](https://cure-lab.github.io/author/qiang-xu-徐强/) and [Prof. Jieru Zhao](https://zjru.github.io).
         highlights:
-          - "[ForgeHLS](https://arxiv.org/abs/2507.03255): built a 400k-design hardware dataset and post-trained LLMs on it with a 24-GPU cluster, raising Llama 3's synthesis pass rate from 19% to 69%."
+          - "ForgeHLS: built a 400k-design hardware dataset and post-trained LLMs on it with a 24-GPU cluster, raising Llama 3's synthesis pass rate from 19% to 69%."
         links:
           - label: blog
             url: /blog/2026/forgehls-and-diffhls/
@@ -52,9 +52,9 @@ sections:
         dates: Nov 2023 – July 2024
         summary: Advised by [Yuan Zhou](https://www.linkedin.com/in/zhouyuan).
         highlights:
-          - "Performance tuning for the Intel CPU backend of [vLLM](https://vllm.ai)."
-          - "[Gluten](https://github.com/apache/gluten), a native engine for Spark SQL: moved its CI onto nightly-built Docker images."
-          - "[Text to SQL](https://github.com/oap-project/text2sql-gluten) on Spark: an LLM pipeline that translates questions to Spark SQL, 93% correct with SQLCoder-70B."
+          - "Performance tuning for the Intel CPU backend of vLLM."
+          - "Gluten, a native engine for Spark SQL: moved its CI onto nightly-built Docker images."
+          - "Text to SQL on Spark: an LLM pipeline that translates questions to Spark SQL, 93% correct with SQLCoder-70B. [[code]](https://github.com/oap-project/text2sql-gluten)"
       - title: Winter School
         org: Data Science Institute, Imperial College London
         place: London, UK
@@ -65,7 +65,7 @@ sections:
         dates: July 2022 – July 2024
         summary: Advised by [Prof. Liyao Xiang](http://xiangliyao.cn).
         highlights:
-          - "Wrote zero-knowledge proof circuits for neural networks, published in [IEEE TDSC](https://ieeexplore.ieee.org/abstract/document/10444899)."
+          - "Wrote zero-knowledge proof circuits for neural networks, published in IEEE TDSC."
 
   - title: Publications
     bibliography: true
@@ -85,7 +85,7 @@ sections:
         summary: Led a llama.cpp backend for FPGAs, 1/3 of a 4090's speed at under 2/3 of its energy per token.
       - title: Locomotion control on Xiaomi CyberDog
         dates: "2024"
-        summary: With [Prof. Weiming Zhao](https://zwm0426.github.io) and [Xiaomi](https://www.mi.com).
+        summary: With [Prof. Weiming Zhao](https://zwm0426.github.io) and Xiaomi.
         highlights:
           - Designed locomotion controllers and deployed them on the real robot.
 
