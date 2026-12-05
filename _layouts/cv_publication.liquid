@@ -6,6 +6,9 @@
   PDF, which the deploy workflow prints from this page. {% endcomment %}
 {% assign base = site.url %}
 <div class="cv-entry">
+  <div class="cv-side">
+    <span>{{ entry.year }}</span>
+  </div>
   <div class="cv-main">
     {% if entry.website contains site.url %}
       {% assign paper_url = entry.website %}
@@ -52,8 +55,5 @@
       {{ entry.booktitle | default: entry.journal }}
     </p>
 
-  </div>
-  <div class="cv-side">
-    <span>{{ entry.year }}</span>
   </div>
 </div>

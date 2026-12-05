@@ -65,17 +65,14 @@ layout: default
     padding: 0;
     margin: 0;
   }
+  /* The date column floats right, so only the lines beside it are narrowed; bullets and venue lines below it use the full width. */
   .cv-entry {
-    display: flex;
-    gap: 1rem;
+    display: flow-root;
     margin: 0 0 0.65rem;
   }
-  .cv-main {
-    flex: 1;
-    min-width: 0;
-  }
   .cv-side {
-    flex: none;
+    float: right;
+    margin-left: 1rem;
     text-align: right;
     white-space: nowrap;
   }
@@ -135,11 +132,13 @@ layout: default
       flex-basis: 100%;
     }
     .cv-entry {
+      display: flex;
       flex-direction: column;
       gap: 0;
     }
     .cv-side {
-      order: -1;
+      float: none;
+      margin-left: 0;
       white-space: normal;
       text-align: left;
       font-size: 0.85em;
@@ -222,6 +221,12 @@ layout: default
       {% else %}
         {% for entry in section.entries %}
           <div class="cv-entry">
+            <div class="cv-side">
+              {% if entry.place -%}
+                <span>{{ entry.place }}</span>
+              {%- endif %}
+              <span>{{ entry.dates }}</span>
+            </div>
             <div class="cv-main">
               {% assign title = entry.title | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: 'href="/', absolute %}
               <h3>
@@ -246,12 +251,6 @@ layout: default
                   {% endfor %}
                 </ul>
               {% endif %}
-            </div>
-            <div class="cv-side">
-              {% if entry.place -%}
-                <span>{{ entry.place }}</span>
-              {%- endif %}
-              <span>{{ entry.dates }}</span>
             </div>
           </div>
         {% endfor %}
