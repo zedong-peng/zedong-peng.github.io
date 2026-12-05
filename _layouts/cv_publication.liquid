@@ -1,8 +1,8 @@
 ---
 ---
 {% comment %} One publication on the CV page (_layouts/cv.liquid), rendered by jekyll-scholar. {% endcomment %}
-{% comment %} One link to the paper itself, on the title: its project page on this site if it has one, else arXiv, else the PDF on this site, else the
-  venue page. Brackets after the title are only for things that are not the paper: [code], [data] and [poster]. Publication URLs are absolute so that they work in the
+{% comment %} The title is plain text. Brackets after it: [paper] (its project page on this site if it has one, else arXiv, else the PDF on this
+  site, else the venue page), then [code], [data] and [poster] when those fields are set. Publication URLs are absolute so that they work in the
   PDF, which the deploy workflow prints from this page. {% endcomment %}
 {% assign base = site.url %}
 <div class="cv-entry">
@@ -17,7 +17,8 @@
       {% assign paper_url = entry.website %}
     {% endif %}
     <h3>
-      {% if paper_url and paper_url != '' %}<a href="{{ paper_url }}">{{ entry.title }}</a>{% else %}{{ entry.title }}{% endif %}
+      {{ entry.title }}
+      {%- if paper_url and paper_url != '' %} <a class="cv-link" href="{{ paper_url }}">[paper]</a>{% endif -%}
       {%- if entry.code %} <a class="cv-link" href="{{ entry.code }}">[code]</a>{% endif -%}
       {%- if entry.data %} <a class="cv-link" href="{{ entry.data }}">[data]</a>{% endif -%}
       {%- if entry.poster %} <a class="cv-link" href="{% if entry.poster contains '://' %}{{ entry.poster }}{% else %}{{ entry.poster | prepend: '/assets/pdf/' | prepend: base }}{% endif %}">[poster]</a>{% endif %}
