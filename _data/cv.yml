@@ -72,7 +72,7 @@ sections:
       - title: Qwen3.8-27B on one RTX 4090
         dates: "2026"
         highlights:
-          - "Open-source inference engine built from scratch, 322 vs. 200 tok/s for vLLM."
+          - "Open-source speculative decoding engine, 322 vs. 200 tok/s for vLLM."
         links:
           - label: blog
             url: /blog/2026/qwen38-4090-decode/
