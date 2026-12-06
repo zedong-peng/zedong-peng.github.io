@@ -12,7 +12,7 @@ related_posts: false
 
 两台智元远征 A3 在 MuJoCo 里对打，用的是 Opus 5.5 训的同一个策略。
 
-实验室这台 A3 上个月去了进博会，在展台上和观众打乒乓球。影视飓风 Tim 的[进博会视频](https://www.bilibili.com/video/BV1exWq6WEF4/)开头就是它，央视《申夜看进博》也报道过。现场的算法是交大的，我同学训的。十月我教他用 Opus 5.5，还给他看了 Anthropic 工程师写的那篇讲怎么更有野心地用 Claude 的博客，大意是整件事都可以交给它做。他用 GPT-6 Astra 卡了很久的问题，换成 Opus 以后解决了。
+实验室这台 A3 上个月去了进博会，在展台上和观众打乒乓球。影视飓风 Tim 的[进博会视频](https://www.bilibili.com/video/BV1exWq6WEF4/)开头就是它，央视《申夜看进博》也报道过。现场的算法是交大的，我同学训的。十月我教他用 Opus 5.5，还给他看了 Anthropic 工程师 Felix Rieseberg 那篇 [How to be more ambitious](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/)，大意是别一件件小事去问，直接把要的结果交给它。他用 GPT-6 Astra 卡了很久的问题，换成 Opus 以后解决了。
 
 我自己也开了一条线，想看看 Opus 能推多远。最后上真机的是同学的模型，所以下面的结果都在仿真里。
 
