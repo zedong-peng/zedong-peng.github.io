@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "让 Opus 5.5 训练人形机器人打乒乓球"
-date: 2026-12-07 06:00:00 +0800
+date: 2026-10-31 06:00:00 +0800
 lang: zh-CN
 description: "十月我把智元远征 A3 的乒乓球训练交给 Opus 5.5，它自己下运动员视频当数据，自己跑强化学习、改奖励，最后让两台机器人在仿真里对打。"
 categories: better-ml
