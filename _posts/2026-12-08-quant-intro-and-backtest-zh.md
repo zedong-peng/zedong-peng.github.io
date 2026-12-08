@@ -620,4 +620,4 @@ Extra14 写到一句非常传神的话：“写环境的 Agent 也会钻空子�
 
 ---
 
-*说明：本文的结构与“靠探针查漏洞、从 v1 迭代到 v4”的写法受 Datawhale《Hello-Agents》[Extra14](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra14-Agent-RL环境入门与合成实战.md) 启发。文中所有回测数字、净值曲线和蒙特卡洛结果均来自专门编写的确定性 Python 仿真脚本（50 只标的、1,000 个交易日、含 10 只中途退市股与真实摩擦设定），用于直观展示各类偏差的量级，不构成任何投资建议。*
+*说明：本文侧重研究侧（QR），配套的工程篇见 [量化开发（QD）入门与交易系统防坑](/blog/2026/quant-dev-systems-guide-zh/)。文章结构与“靠探针查漏洞、从 v1 迭代到 v4”的写法受 Datawhale《Hello-Agents》[Extra14](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra14-Agent-RL环境入门与合成实战.md) 启发。文中所有回测数字、净值曲线和蒙特卡洛结果均来自专门编写的确定性 Python 仿真脚本（50 只标的、1,000 个交易日、含 10 只中途退市股与真实摩擦设定），用于直观展示各类偏差的量级，不构成任何投资建议。*
