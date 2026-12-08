@@ -4,7 +4,7 @@
 name: Zedong Peng
 alternate_name: 彭则栋
 affiliation: Shanghai Jiao Tong University
-updated: 2026-12-05
+updated: 2026-12-09
 email: zedongpeng1@gmail.com
 website: https://zedongpeng.com
 # Profiles: in the page's schema.org data only (sameAs), not shown.
@@ -69,6 +69,13 @@ sections:
 
   - title: Projects
     entries:
+      - title: How Much of Post-Training Is an Input?
+        dates: "2026"
+        highlights:
+          - "On 1B–32B models, no text prompt recovered DPO, while 16 learned input vectors closed over half the gap."
+        links:
+          - label: code
+            url: https://github.com/zedong-peng/post-training-as-input
       - title: Qwen3.8-27B on one RTX 4090
         dates: "2026"
         highlights:
